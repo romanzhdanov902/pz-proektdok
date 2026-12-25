@@ -1,0 +1,28 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: build
+        run: python -m compileall -q proektdok
+      - name: unit tests
+        run: python -m pytest --cov=proektdok --cov-branch --cov-fail-under=70 --junitxml=reports/junit.xml
+      - name: static analysis
+        run: |
+          flake8 proektdok tests
+          radon cc -s -a proektdok
+          test -z "$(radon cc -n C proektdok)"
+      - name: package
+        run: pip wheel --no-deps -w dist .
+      - name: deploy (dev) smoke check
+        run: pip install dist/*.whl && python ci/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: reports-and-wheel, path: "reports/\ndist/"}
