@@ -73,3 +73,8 @@ class ContractEstimate:
 
     def gross(self) -> float:
         return round(self.net() * (1 + VAT_RATE), 2)
+
+    def advance(self, percent):
+        if percent < 0 or percent > 100:
+            raise ValueError("процент аванса должен быть от 0 до 100")
+        return round(self.gross() * percent / 100, 2)
