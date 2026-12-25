@@ -3,7 +3,7 @@
 import importlib
 import pytest
 
-STEPS = ["step0_original", "step1_extract_method", "step2_constants", "step3_extract_class"]
+STEPS = ["step0_original", "step1_extract_method", "step2_constants", "step3_extract_class", "step4_polymorphism"]
 
 
 def make(mod, ctype, urgent=False):
