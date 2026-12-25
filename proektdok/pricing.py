@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 
 VAT_RATE = 0.20          # НДС
 URGENT_FACTOR = 1.25     # надбавка за срочность
+ADVANCE_MIN, ADVANCE_MAX = 0, 100  # допустимый аванс, %
 
 
 class CostStrategy(ABC):
@@ -74,7 +75,8 @@ class ContractEstimate:
     def gross(self) -> float:
         return round(self.net() * (1 + VAT_RATE), 2)
 
-    def advance(self, percent):
-        if percent < 0 or percent > 100:
-            raise ValueError("процент аванса должен быть от 0 до 100")
+    def advance(self, percent: float) -> float:
+        """Сумма аванса: процент от стоимости с НДС."""
+        if not ADVANCE_MIN <= percent <= ADVANCE_MAX:
+            raise ValueError(f"процент аванса должен быть от {ADVANCE_MIN} до {ADVANCE_MAX}")
         return round(self.gross() * percent / 100, 2)
