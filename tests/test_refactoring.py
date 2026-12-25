@@ -3,7 +3,7 @@
 import importlib
 import pytest
 
-STEPS = ["step0_original"]
+STEPS = ["step0_original", "step1_extract_method"]
 
 
 def make(mod, ctype, urgent=False):
