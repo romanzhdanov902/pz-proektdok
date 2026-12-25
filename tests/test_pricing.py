@@ -60,3 +60,25 @@ def test_log_hours_rejects_more_than_24(project):
     with pytest.raises(ValueError):
         project.log_hours(Timesheet(project.chief_engineer, date(2026, 11, 3), 25))
 
+
+def test_project_progress_without_documents_is_zero(project):
+    project.documents.clear()
+    assert project.progress() == 0.0
+
+
+def test_new_version_increments_and_returns_to_work(project):
+    doc = project.documents[0]
+    doc.new_version()
+    assert (doc.version, doc.status.value) == (2, "в работе")
+
+
+def test_closed_remark_is_not_open(project):
+    from proektdok.domain import Remark
+    doc = project.documents[0]
+    doc.remarks.append(Remark("опечатка"))
+    doc.remarks[0].close()
+    assert doc.open_remarks() == []
+
+
+def test_total_hours(project):
+    assert project.total_hours() == 12

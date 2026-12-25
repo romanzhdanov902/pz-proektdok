@@ -1,0 +1,15 @@
+[project]
+name = "proektdok"
+version = "1.1.0"
+description = "Прототип ИС проектной организации (учебный проект)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["proektdok"]
