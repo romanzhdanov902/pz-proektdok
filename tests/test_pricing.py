@@ -82,3 +82,14 @@ def test_closed_remark_is_not_open(project):
 
 def test_total_hours(project):
     assert project.total_hours() == 12
+
+
+def test_zero_fixed_price_gives_zero_gross(project):
+    assert ContractEstimate(project, FixedCost(0)).gross() == 0
+
+
+def test_per_sheet_cost_for_large_project(project):
+    project.documents.clear()
+    for i in range(10_000):
+        project.add_document(Document(f"Д-{i}", "лист", "ОВ", sheets=3))
+    assert ContractEstimate(project, PerSheetCost()).net() == 10_000 * 3 * 4000
