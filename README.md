@@ -15,14 +15,14 @@
 | `proektdok/release.py` | паттерн **Фасад** — выпуск комплекта одним вызовом |
 | `proektdok/forms.py` | форма «Регистрация договора» с валидацией |
 | `refactoring/` | рефакторинг класса сметы по шагам (извлечение метода → полиморфизм) |
-| `tests/` | 77 тестов pytest: модульные, характеризационные, функциональные; тест-дублёры, TDD |
+| `tests/` | 79 тестов pytest: модульные, характеризационные, функциональные; тест-дублёры, TDD |
 | `ci/`, `.github/workflows/`, `.gitlab-ci.yml` | конвейер CI/CD: сборка, тесты с покрытием, flake8, radon, пакет, smoke-проверка |
 | `docs/` | ТЗ, ER-модель, IDEF0, архитектура, UML-диаграммы |
 
 ## Запуск
 ```bash
 pip install -r requirements.txt
-python -m pytest --cov=proektdok --cov-branch   # 77 тестов, покрытие 100 %
+python -m pytest --cov=proektdok --cov-branch   # 79 тестов, покрытие 100 %
 ./ci/run_pipeline.sh                            # локальный прогон всех этапов конвейера
 ```
 
