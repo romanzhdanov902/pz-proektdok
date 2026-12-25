@@ -1,0 +1,57 @@
+digraph G {
+rankdir=TB; newrank=true; nodesep=0.45; ranksep=0.55; dpi=150; compound=true; splines=true;
+fontname="Liberation Sans"; fontsize=12;
+node [fontname="Liberation Sans" fontsize=11];
+edge [fontname="Liberation Sans" fontsize=10 color="#333333"];
+label=<<B>Диаграмма компонентов ИС проектной организации</B>>; labelloc=t;
+node [shape=component style=filled fillcolor="#E3F2FD" color="#333333"];
+subgraph cluster_c { label="Клиентская часть (браузер)"; style="rounded"; color="#777777";
+  HTML [label="«file»\nindex.html" fillcolor="#FFFDE7"];
+  UI [label="«executable»\nВеб-интерфейс (SPA React)"]; }
+subgraph cluster_s { label="Сервер приложений (.NET 8)"; style="rounded"; color="#777777";
+  API [label="«executable»\nREST API\nProjectDoc.Api.dll"];
+  CFG [label="«file»\nappsettings.json" fillcolor="#FFFDE7"];
+  AUTH [label="«library»\nМодуль аутентификации\nAuth.dll"];
+  PS [label="«library»\nСервис проектов\nи договоров"];
+  DS [label="«library»\nСервис документов\nи нормоконтроля"];
+  TS [label="«library»\nСервис трудозатрат\nи отчётов"];
+  NS [label="«library»\nСервис уведомлений"];
+  INT [label="«library»\nИнтеграция с 1С"];
+  DAL [label="«library»\nДоступ к данным\nDataAccess.dll (EF Core)"];
+  node [shape=circle style=filled fillcolor=white width=0.18 height=0.18 fixedsize=true label="" color="#333333"];
+  iAuth; iPS; iDS; iTS; iNS; iRep; iInt; iRest;
+}
+node [shape=cylinder fillcolor="#FFF3E0" style=filled width=1.6 fixedsize=false];
+DB [label="БД PostgreSQL\nproekt_db"];
+S3 [label="Файловое хранилище\nMinIO (S3 API)"];
+node [shape=component fillcolor="#F5F5F5"];
+AD [label="«external»\nActive Directory"];
+ONE [label="«external»\n1С:Бухгалтерия"];
+MAIL [label="«external»\nПочтовый сервер"];
+// provided interfaces: solid line from interface circle to provider
+edge [arrowhead=none];
+iRest -> API [xlabel="HTTPS/REST "];
+iAuth -> AUTH [xlabel="IAuthService "];
+iPS -> PS [xlabel="IProjectService "];
+iDS -> DS [xlabel="IDocumentService "];
+iTS -> TS [xlabel="ITimesheetService "];
+iNS -> NS [xlabel="INotificationService "];
+iRep -> DAL [xlabel="IRepository "];
+iInt -> INT [xlabel="IAccountingSync "];
+edge [style=dashed arrowhead=open];
+HTML -> UI; UI -> iRest;
+API -> CFG [constraint=false];
+API -> iAuth; API -> iPS; API -> iDS; API -> iTS;
+DS -> iNS; PS -> iRep; DS -> iRep; TS -> iRep; TS -> iInt;
+DAL -> DB [label=" SQL"];
+DS -> S3 [label=" S3 API"];
+AUTH -> AD [label=" LDAP"];
+NS -> MAIL [label=" SMTP"];
+INT -> ONE [label=" REST"];
+{rank=same; API; CFG}
+{rank=same; iAuth; iPS; iDS; iTS}
+{rank=same; AUTH; PS; DS; TS}
+{rank=same; iNS; iRep; iInt}
+{rank=same; NS; DAL; INT}
+{rank=same; DB; S3; AD; MAIL; ONE}
+}

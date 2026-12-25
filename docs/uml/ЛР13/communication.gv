@@ -1,0 +1,23 @@
+graph G {
+layout=neato; splines=line; overlap=true; dpi=150; pad=0.5;
+label=<<B>Диаграмма сотрудничества (коммуникации) «Загрузка комплекта документации на нормоконтроль»</B>>; labelloc=t; fontname="Liberation Sans"; fontsize=13;
+node [fontname="Liberation Sans" fontsize=12 shape=box style=filled fillcolor="#E3F2FD" color="#333333" height=0.5];
+edge [fontname="Liberation Sans" fontsize=10.5 color="#333333"];
+D [shape=none image="actor.png" labelloc=b imagescale=false width=0.6 height=1.25 fixedsize=true fillcolor=white label="Проектировщик" pos="0,4!"];
+NK [shape=none image="actor.png" labelloc=b imagescale=false width=0.6 height=1.25 fixedsize=true fillcolor=white label="Нормоконтролёр" pos="15,0!"];
+UI [label=<<U>:ВебИнтерфейс</U>> pos="3.5,4!"];
+API [label=<<U>:DocumentController</U>> pos="8,4!"];
+S [label=<<U>:DocumentService</U>> pos="8,0!"];
+DOC [label=<<U>doc:Document</U>> pos="8,-3.4!"];
+FS [label=<<U>:ФайловоеХранилище</U>> pos="3.5,0!"];
+N [label=<<U>:NotificationService</U>> pos="12.5,0!"];
+D -- UI [label="1: выбрать комплект и файл →\n← 11: «Версия N отправлена»"];
+UI -- API [label="2: POST /documents/{id}/versions →\n← 10: 201 Created"];
+API -- API [label="3: проверить права"];
+API -- S [label="4: uploadVersion(id, file) ↓\n↑ 9: DocumentDto"];
+S -- DOC [label="5: validate(file) ↓\n6.2: newVersion(objectKey) ↓\n7: sendToCheck() ↓"];
+DOC -- DOC [label="6.2.1: version = version + 1\n7.1: status = «На проверке»"];
+S -- FS [label="← 6.1: putObject(file)"];
+S -- N [label="8: notify(нормоконтролёр, doc) →"];
+N -- NK [label="8.1: e-mail →"];
+}

@@ -1,0 +1,47 @@
+@startuml
+!include common.iuml
+left to right direction
+title Диаграмма размещения ИС проектной организации
+node "АРМ сотрудника\n<<device>> ПК, Windows 11" as PC {
+  node "Браузер" as BR1 <<executionEnvironment>> {
+    artifact "SPA (React)" as SPA1
+  }
+}
+node "Устройство заказчика\n<<device>>" as CUS {
+  node "Браузер" as BR2 <<executionEnvironment>>
+}
+cloud "Интернет" as NET
+node "Веб-сервер\n<<device>> VM Linux, 2 vCPU" as WEB {
+  node "Nginx" as NG <<executionEnvironment>> {
+    artifact "статика SPA\n(index.html, *.js)" as STAT
+  }
+}
+node "Сервер приложений\n<<device>> VM Linux, 8 vCPU, 16 ГБ" as APP {
+  node ".NET 8 Runtime" as NET8 <<executionEnvironment>> {
+    artifact "ProjectDoc.Api.dll" as A1
+    artifact "Services.dll" as A2
+    artifact "DataAccess.dll" as A3
+    artifact "appsettings.json" as A4
+  }
+}
+node "Сервер БД\n<<device>> 8 vCPU, 32 ГБ, SSD RAID 1" as DBS {
+  database "PostgreSQL 16\nproekt_db" as PG
+}
+node "Файловое хранилище\n<<device>> NAS 8 ТБ" as NAS {
+  node "MinIO" as MIN <<executionEnvironment>>
+}
+node "Контроллер домена\n<<device>>" as DC {
+  node "Active Directory" as AD <<executionEnvironment>>
+}
+node "Сервер 1С\n<<device>>" as S1C
+node "Почтовый сервер\n<<device>>" as MAIL
+PC -- WEB : HTTPS 443\n(ЛВС)
+CUS -- NET : HTTPS
+NET -- WEB : HTTPS 443
+WEB -- APP : HTTP 5000\n(обратный прокси)
+APP -- DBS : TCP 5432
+APP -- NAS : S3 API 9000
+APP -- DC : LDAPS 636
+APP -- S1C : REST/HTTPS
+APP -- MAIL : SMTP 587
+@enduml

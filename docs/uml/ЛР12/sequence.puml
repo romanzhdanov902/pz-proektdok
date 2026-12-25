@@ -1,0 +1,54 @@
+@startuml
+!include common.iuml
+title Диаграмма последовательности «Загрузка комплекта документации на нормоконтроль»
+autonumber
+hide footbox
+actor "Проектировщик" as D
+participant ":ВебИнтерфейс" as UI
+participant ":DocumentController" as API
+participant ":DocumentService" as S
+participant "doc:Document" as Doc
+database ":ФайловоеХранилище" as FS
+participant ":NotificationService" as N
+actor "Нормоконтролёр" as NK
+D -> UI : выбрать комплект и файл PDF
+activate UI
+UI -> API : POST /documents/{id}/versions (файл)
+activate API
+API -> API : проверить права (роль «Проектировщик»)
+API -> S : uploadVersion(id, file)
+activate S
+S -> Doc : validate(file)
+activate Doc
+Doc --> S : результат проверки
+deactivate Doc
+alt результат = ошибка (неверный формат или размер)
+  S --> API : ошибка валидации
+  API --> UI : 400 Bad Request
+  UI --> D : сообщение об ошибке
+else результат = OK
+  S -> FS : putObject(file)
+  activate FS
+  FS --> S : objectKey
+  deactivate FS
+  S -> Doc : newVersion(objectKey)
+  activate Doc
+  Doc -> Doc : version = version + 1
+  Doc --> S : версия N
+  deactivate Doc
+  S -> Doc : sendToCheck()
+  activate Doc
+  Doc -> Doc : status = «На проверке»
+  deactivate Doc
+  S -> N : notify(нормоконтролёр, doc)
+  activate N
+  N -->> NK : e-mail «Комплект на проверке»
+  deactivate N
+  S --> API : DocumentDto
+  deactivate S
+  API --> UI : 201 Created
+  deactivate API
+  UI --> D : «Версия N отправлена на нормоконтроль»
+end
+deactivate UI
+@enduml

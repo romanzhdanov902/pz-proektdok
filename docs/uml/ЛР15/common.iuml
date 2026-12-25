@@ -1,0 +1,25 @@
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam BackgroundColor white
+skinparam actorBorderColor #333333
+skinparam usecaseBorderColor #333333
+skinparam usecaseBackgroundColor #FFFDE7
+skinparam rectangleBorderColor #555555
+skinparam participantBackgroundColor #E3F2FD
+skinparam participantBorderColor #333333
+skinparam sequenceLifeLineBorderColor #777777
+skinparam stateBackgroundColor #E3F2FD
+skinparam stateBorderColor #333333
+skinparam activityBackgroundColor #E8F5E9
+skinparam activityBorderColor #333333
+skinparam activityDiamondBackgroundColor #FFFFFF
+skinparam componentBackgroundColor #E3F2FD
+skinparam componentBorderColor #333333
+skinparam nodeBackgroundColor #F5F5F5
+skinparam nodeBorderColor #333333
+skinparam artifactBackgroundColor #FFFDE7
+skinparam databaseBackgroundColor #FFF3E0
+skinparam noteBackgroundColor #FFFFF0
+skinparam noteBorderColor #999999
